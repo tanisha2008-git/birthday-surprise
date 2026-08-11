@@ -1,0 +1,1603 @@
+/* ==================================================
+   GENERAL SETTINGS
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: #fffde7;
+}
+
+
+/* ==================================================
+   QUEST SCREEN
+================================================== */
+
+.quest-screen {
+    min-height: 100vh;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #fffde7 0px,
+            #fffde7 35px,
+            #e8e3b5 35px,
+            #e8e3b5 70px
+        );
+
+    padding: 25px;
+
+    color: #555;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.quest-header {
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.quest-header h1 {
+    color: #765d9e;
+
+    font-size: 42px;
+
+    margin-bottom: 8px;
+
+    text-shadow:
+        2px 2px white;
+}
+
+.quest-header p {
+    color: #666;
+
+    font-size: 18px;
+
+    margin: 5px;
+}
+
+.quest-header .instruction {
+    color: #8b7ac8;
+
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+
+/* ==================================================
+   MAIN CONTAINER
+================================================== */
+
+.quest-container {
+    width: 100%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    display: flex;
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* ==================================================
+   SIDEBAR
+================================================== */
+
+.quest-sidebar {
+    width: 280px;
+
+    flex-shrink: 0;
+
+    background:
+        rgba(255, 255, 255, 0.85);
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(80, 60, 100, 0.18);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.sidebar-icon {
+    font-size: 50px;
+
+    margin-bottom: 5px;
+}
+
+.quest-sidebar h2 {
+    color: #765d9e;
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+}
+
+.sidebar-text {
+    color: #777;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==================================================
+   PROGRESS
+================================================== */
+
+.progress-section {
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+.progress-text {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #765d9e;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+
+    height: 12px;
+
+    background: #eee7d0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+
+    height: 100%;
+
+    background: #8b7ac8;
+
+    border-radius: 20px;
+
+    transition:
+        width 0.5s ease;
+}
+
+
+/* ==================================================
+   OBJECT LIST
+================================================== */
+
+.object-list {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.object-list-item {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    background:
+        #fffde7;
+
+    color: #666;
+
+    font-size: 14px;
+
+    transition:
+        0.3s ease;
+}
+
+.object-list-item .list-icon {
+    font-size: 22px;
+}
+
+.object-list-item .check {
+    margin-left: auto;
+
+    font-size: 18px;
+}
+
+.object-list-item.found {
+    background: #eee8f7;
+
+    color: #765d9e;
+
+    text-decoration: line-through;
+
+    opacity: 0.7;
+}
+
+.object-list-item.found .check {
+    color: #8b7ac8;
+}
+
+
+/* ==================================================
+   SIDEBAR BUTTONS
+================================================== */
+
+.hint-button,
+.back-button {
+    width: 100%;
+
+    border: none;
+
+    padding: 12px 15px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+
+    margin-top: 12px;
+}
+
+.hint-button {
+    background: #8b7ac8;
+
+    color: white;
+}
+
+.hint-button:hover {
+    background: #6f60ae;
+
+    transform:
+        translateY(-2px);
+}
+
+.back-button {
+    background: #eee;
+
+    color: #666;
+}
+
+.back-button:hover {
+    background: #ddd;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* ==================================================
+   BIRTHDAY ROOM
+================================================== */
+
+.birthday-room {
+    flex: 1;
+
+    min-height: 650px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #f9e8d5 0%,
+            #f9e8d5 70%,
+            #d7b894 70%,
+            #d7b894 100%
+        );
+
+    box-shadow:
+        0 10px 30px
+        rgba(80, 60, 100, 0.2);
+
+    border:
+        8px solid white;
+}
+
+
+/* ==================================================
+   WINDOW
+================================================== */
+
+.window {
+    position: absolute;
+
+    top: 70px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 190px;
+
+    height: 150px;
+
+    background: #bfe5f5;
+
+    border:
+        8px solid #fff;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.15);
+
+    z-index: 2;
+}
+
+.window-sky {
+    position: absolute;
+
+    top: 15px;
+
+    left: 20px;
+
+    font-size: 40px;
+}
+
+.window-cloud {
+    position: absolute;
+
+    font-size: 28px;
+
+    opacity: 0.8;
+}
+
+.cloud-one {
+    left: 20px;
+
+    bottom: 25px;
+}
+
+.cloud-two {
+    right: 10px;
+
+    top: 40px;
+}
+
+
+/* ==================================================
+   WALL STARS
+================================================== */
+
+.wall-star {
+    position: absolute;
+
+    color: #d4a72c;
+
+    font-size: 25px;
+
+    z-index: 3;
+
+    animation:
+        starTwinkle 2s infinite;
+}
+
+.star-one {
+    top: 50px;
+
+    left: 12%;
+}
+
+.star-two {
+    top: 130px;
+
+    right: 12%;
+}
+
+.star-three {
+    top: 260px;
+
+    left: 7%;
+}
+
+@keyframes starTwinkle {
+    0%,
+    100% {
+        opacity: 0.5;
+
+        transform:
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            scale(1.25);
+    }
+}
+
+
+/* ==================================================
+   BIRTHDAY BANNER
+================================================== */
+
+.birthday-banner {
+    position: absolute;
+
+    top: 20px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 5;
+
+    background:
+        rgba(255, 255, 255, 0.9);
+
+    padding:
+        10px 25px;
+
+    border-radius: 30px;
+
+    color: #765d9e;
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 5px 12px
+        rgba(0, 0, 0, 0.1);
+}
+
+
+/* ==================================================
+   SOFA
+================================================== */
+
+.sofa {
+    position: absolute;
+
+    bottom: 80px;
+
+    left: 12%;
+
+    width: 300px;
+
+    height: 190px;
+
+    z-index: 4;
+}
+
+.sofa-back {
+    position: absolute;
+
+    width: 100%;
+
+    height: 130px;
+
+    background: #b69bd3;
+
+    border-radius:
+        35px 35px 15px 15px;
+}
+
+.sofa-seat {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 100%;
+
+    height: 70px;
+
+    background: #a989c9;
+
+    border-radius: 15px;
+}
+
+.sofa-arm {
+    position: absolute;
+
+    top: 45px;
+
+    width: 50px;
+
+    height: 100px;
+
+    background: #9d7abd;
+
+    border-radius: 20px;
+}
+
+.left-arm {
+    left: -15px;
+}
+
+.right-arm {
+    right: -15px;
+}
+
+
+/* ==================================================
+   TABLE
+================================================== */
+
+.table {
+    position: absolute;
+
+    bottom: 80px;
+
+    right: 13%;
+
+    width: 220px;
+
+    height: 150px;
+
+    z-index: 3;
+}
+
+.table-top {
+    position: absolute;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 35px;
+
+    background: #b77b52;
+
+    border-radius: 50%;
+}
+
+.table-leg {
+    position: absolute;
+
+    top: 25px;
+
+    width: 25px;
+
+    height: 120px;
+
+    background: #8d5f40;
+
+    border-radius: 10px;
+}
+
+.left-leg {
+    left: 45px;
+}
+
+.right-leg {
+    right: 45px;
+}
+
+
+/* ==================================================
+   RUG
+================================================== */
+
+.rug {
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 55%;
+
+    height: 80px;
+
+    background:
+        #d7c5e8;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    letter-spacing: 20px;
+
+    color: white;
+
+    opacity: 0.8;
+
+    z-index: 1;
+}
+
+
+/* ==================================================
+   FLOWERS
+================================================== */
+
+.flowers {
+    position: absolute;
+
+    bottom: 45px;
+
+    right: 5%;
+
+    font-size: 35px;
+
+    z-index: 6;
+}
+
+
+/* ==================================================
+   HIDDEN OBJECTS
+================================================== */
+
+.hidden-object {
+    position: absolute;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    margin: 0;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.hidden-object:hover {
+    transform:
+        scale(1.2);
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(139, 122, 200, 0.8)
+        );
+}
+
+.hidden-object.found {
+    animation:
+        objectFound 0.6s ease forwards;
+
+    pointer-events: none;
+}
+
+@keyframes objectFound {
+    0% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.5)
+            rotate(10deg);
+    }
+
+    100% {
+        transform:
+            scale(0);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==================================================
+   OBJECT POSITIONS
+================================================== */
+
+.balloon-object {
+    top: 160px;
+
+    right: 8%;
+
+    font-size: 55px;
+}
+
+.heart-object {
+    top: 300px;
+
+    right: 25%;
+
+    font-size: 35px;
+}
+
+.teddy-object {
+    bottom: 115px;
+
+    left: 25%;
+
+    font-size: 65px;
+}
+
+.cake-object {
+    bottom: 180px;
+
+    right: 20%;
+
+    font-size: 65px;
+}
+
+.camera-object {
+    bottom: 170px;
+
+    left: 7%;
+
+    font-size: 50px;
+}
+
+.gift-object {
+    bottom: 105px;
+
+    right: 34%;
+
+    font-size: 65px;
+}
+
+.giraffe-object {
+    bottom: 50px;
+
+    left: 3%;
+
+    font-size: 75px;
+}
+
+
+/* ==================================================
+   POPUPS
+================================================== */
+
+.popup {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(60, 40, 80, 0.45);
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+.popup-card {
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    width: 90%;
+
+    max-width: 450px;
+
+    padding: 40px 30px;
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.25);
+
+    animation:
+        popupAppear 0.5s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.7)
+            translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+.popup-icon {
+    font-size: 65px;
+
+    margin-bottom: 15px;
+}
+
+.popup-card h2 {
+    color: #765d9e;
+
+    font-size: 28px;
+
+    margin-bottom: 15px;
+}
+
+.popup-card p {
+    color: #666;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    margin-bottom: 10px;
+}
+
+.popup-card button {
+    border: none;
+
+    background: #8b7ac8;
+
+    color: white;
+
+    padding:
+        13px 28px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-top: 15px;
+
+    transition:
+        0.3s ease;
+}
+
+.popup-card button:hover {
+    background: #6f60ae;
+
+    transform:
+        scale(1.05);
+}
+
+.celebration {
+    animation:
+        celebrationBounce 1s infinite;
+}
+
+@keyframes celebrationBounce {
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+
+/* ==================================================
+   FOUND OBJECT EFFECT
+================================================== */
+
+.found-effect {
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 2000;
+
+    font-size: 30px;
+
+    animation:
+        sparkleEffect 1s ease forwards;
+}
+
+@keyframes sparkleEffect {
+    0% {
+        transform:
+            scale(0.5);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            scale(2)
+            translateY(-50px);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==================================================
+   MOBILE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+
+    .quest-container {
+        flex-direction: column;
+    }
+
+    .quest-sidebar {
+        width: 100%;
+    }
+
+    .object-list {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .birthday-room {
+        min-height: 600px;
+
+        width: 100%;
+    }
+
+    .sofa {
+        left: 5%;
+
+        transform:
+            scale(0.8);
+
+        transform-origin:
+            bottom left;
+    }
+
+    .table {
+        right: 5%;
+
+        transform:
+            scale(0.8);
+
+        transform-origin:
+            bottom right;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .quest-screen {
+        padding: 15px;
+    }
+
+    .quest-header h1 {
+        font-size: 30px;
+    }
+
+    .quest-header p {
+        font-size: 15px;
+    }
+
+    .quest-sidebar {
+        padding: 20px;
+    }
+
+    .object-list {
+        grid-template-columns:
+            1fr;
+    }
+
+    .birthday-room {
+        min-height: 500px;
+
+        border-width: 5px;
+    }
+
+    .birthday-banner {
+        font-size: 13px;
+
+        padding:
+            8px 15px;
+
+        top: 15px;
+    }
+
+    .window {
+        width: 130px;
+
+        height: 105px;
+
+        top: 60px;
+    }
+
+    .sofa {
+        width: 210px;
+
+        height: 140px;
+
+        bottom: 65px;
+
+        left: 3%;
+
+        transform:
+            scale(0.8);
+
+        transform-origin:
+            bottom left;
+    }
+
+    .table {
+        width: 150px;
+
+        height: 110px;
+
+        bottom: 65px;
+
+        right: 2%;
+
+        transform:
+            scale(0.7);
+
+        transform-origin:
+            bottom right;
+    }
+
+    .balloon-object {
+        top: 140px;
+
+        right: 3%;
+
+        font-size: 40px;
+    }
+
+    .heart-object {
+        top: 240px;
+
+        right: 18%;
+
+        font-size: 28px;
+    }
+
+    .teddy-object {
+        bottom: 100px;
+
+        left: 18%;
+
+        font-size: 45px;
+    }
+
+    .cake-object {
+        bottom: 145px;
+
+        right: 15%;
+
+        font-size: 45px;
+    }
+
+    .camera-object {
+        bottom: 135px;
+
+        left: 4%;
+
+        font-size: 35px;
+    }
+
+    .gift-object {
+        bottom: 85px;
+
+        right: 32%;
+
+        font-size: 45px;
+    }
+
+    .giraffe-object {
+        bottom: 35px;
+
+        left: 2%;
+
+        font-size: 50px;
+    }
+
+    .flowers {
+        font-size: 25px;
+
+        bottom: 30px;
+
+        right: 2%;
+    }
+
+    .rug {
+        width: 70%;
+
+        height: 55px;
+
+        bottom: 15px;
+    }
+
+    .popup-card {
+        padding:
+            30px 20px;
+    }
+
+    .popup-card h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* ==================================================
+   PUZZLE DESIGN
+================================================== */
+
+.puzzle-card {
+    max-width: 500px;
+}
+
+.puzzle-question {
+    color: #765d9e;
+
+    margin-top: 20px;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+}
+
+.scrambled-word {
+    background: #f1eafa;
+
+    color: #765d9e;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin: 20px 0;
+}
+
+#puzzleAnswer {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 20px;
+
+    outline: none;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    margin-bottom: 10px;
+
+    transition: 0.3s;
+}
+
+#puzzleAnswer:focus {
+    border-color: #8b7ac8;
+
+    box-shadow:
+        0 0 10px
+        rgba(139, 122, 200, 0.25);
+}
+
+.puzzle-message {
+    min-height: 25px;
+
+    font-weight: bold;
+
+    margin: 8px 0;
+}
+
+.puzzle-message.correct {
+    color: #6b9e75;
+}
+
+.puzzle-message.wrong {
+    color: #c76b7b;
+}
+
+
+/* ==================================================
+   TREASURE CHEST
+================================================== */
+
+.treasure-card {
+    max-width: 500px;
+}
+
+.treasure-chest {
+    font-size: 100px;
+
+    margin-bottom: 15px;
+
+    animation:
+        chestBounce 1.5s infinite;
+}
+
+@keyframes chestBounce {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+
+}
+/* ==================================================
+   BIRTHDAY CAKE
+================================================== */
+
+.cake-card {
+
+    max-width: 550px;
+
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+
+.cake-sparkles {
+
+    font-size: 25px;
+
+    margin-bottom: 10px;
+
+    animation:
+        sparkleAnimation 2s infinite;
+
+}
+
+
+@keyframes sparkleAnimation {
+
+    0% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.15);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* ==================================================
+   CAKE
+================================================== */
+
+.birthday-cake {
+
+    position: relative;
+
+    width: 300px;
+
+    height: 230px;
+
+    margin: 30px auto;
+
+}
+
+
+/* ==================================================
+   CAKE TOP
+================================================== */
+
+.cake-top {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 150px;
+
+    filter:
+        drop-shadow(
+            0 10px 10px
+            rgba(0,0,0,0.2)
+        );
+
+}
+
+
+/* ==================================================
+   CANDLES
+================================================== */
+
+.candles {
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    gap: 20px;
+
+    z-index: 5;
+
+}
+
+
+.candle {
+
+    position: relative;
+
+    width: 15px;
+
+    height: 65px;
+
+}
+
+
+.candle-stick {
+
+    width: 15px;
+
+    height: 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #f6b5d0,
+            #ffffff,
+            #f6b5d0
+        );
+
+    border-radius: 5px;
+
+}
+
+
+.flame {
+
+    position: absolute;
+
+    top: -25px;
+
+    left: -3px;
+
+    font-size: 22px;
+
+    animation:
+        flameAnimation
+        0.5s infinite alternate;
+
+}
+
+
+@keyframes flameAnimation {
+
+    from {
+
+        transform:
+            scale(0.9)
+            translateY(2px);
+
+    }
+
+    to {
+
+        transform:
+            scale(1.1)
+            translateY(-2px);
+
+    }
+
+}
+
+
+/* ==================================================
+   CANDLE BLOWN OUT
+================================================== */
+
+.candle.blown
+.flame {
+
+    display: none;
+
+}
+
+
+.candle.blown
+.candle-stick {
+
+    opacity: 0.5;
+
+}
+
+
+/* ==================================================
+   WISH RESULT
+================================================== */
+
+.wish-result {
+
+    display: none;
+
+    animation:
+        wishAppear
+        1s ease;
+
+}
+
+
+@keyframes wishAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.7);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+.wish-stars {
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.wish-result h2 {
+
+    color: #765d9e;
+
+    margin-bottom: 15px;
+
+}
+
+
+.wish-result p {
+
+    color: #555;
+
+    line-height: 1.6;
+
+    margin: 8px 0;
+
+}
+
+
+/* ==================================================
+   MOBILE CAKE
+================================================== */
+
+@media (
+    max-width: 600px
+) {
+
+    .birthday-cake {
+
+        transform:
+            scale(0.8);
+
+        margin-top: 10px;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .cake-card {
+
+        padding: 25px 15px;
+
+    }
+
+}

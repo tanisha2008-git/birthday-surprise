@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Birthday Quest 🕵️🎂</title>
+
+    <link
+        rel="stylesheet"
+        href="quest.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     MAIN QUEST SCREEN
+================================================== -->
+
+<section
+    id="questScreen"
+    class="quest-screen"
+>
+
+
+    <!-- ==================================================
+         TOP HEADER
+    ================================================== -->
+
+    <header class="quest-header">
+
+        <h1>
+            🕵️ Birthday Quest 🎂
+        </h1>
+
+        <p>
+            Something special is hidden in this room...
+        </p>
+
+        <p class="instruction">
+            Find all the hidden birthday treasures! ✨
+        </p>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         GAME CONTENT
+    ================================================== -->
+
+    <div class="quest-container">
+
+
+        <!-- ==================================================
+             LEFT SIDE — CHECKLIST
+        ================================================== -->
+
+        <aside class="quest-sidebar">
+
+
+            <div class="sidebar-icon">
+                🔍
+            </div>
+
+
+            <h2>
+                Find the Treasures
+            </h2>
+
+
+            <p class="sidebar-text">
+                Look carefully around the room!
+            </p>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-section">
+
+                <div class="progress-text">
+
+                    <span>
+                        Progress
+                    </span>
+
+                    <span>
+
+                        <span id="foundCount">
+                            0
+                        </span>
+
+                        /
+
+                        <span id="totalCount">
+                            7
+                        </span>
+
+                    </span>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 OBJECT CHECKLIST
+            ================================================== -->
+
+            <div class="object-list">
+
+
+                <!-- TEDDY -->
+
+                <div
+                    id="list-teddy"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        🧸
+                    </span>
+
+                    <span>
+                        Teddy Bear
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- CAMERA -->
+
+                <div
+                    id="list-camera"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        📷
+                    </span>
+
+                    <span>
+                        Camera
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- CAKE -->
+
+                <div
+                    id="list-cake"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        🎂
+                    </span>
+
+                    <span>
+                        Birthday Cake
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- GIFT -->
+
+                <div
+                    id="list-gift"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        🎁
+                    </span>
+
+                    <span>
+                        Gift Box
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- BALLOON -->
+
+                <div
+                    id="list-balloon"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        🎈
+                    </span>
+
+                    <span>
+                        Balloon
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- HEART -->
+
+                <div
+                    id="list-heart"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        💜
+                    </span>
+
+                    <span>
+                        Purple Heart
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+
+                <!-- GIRAFFE -->
+
+                <div
+                    id="list-giraffe"
+                    class="object-list-item"
+                >
+
+                    <span class="list-icon">
+                        🦒
+                    </span>
+
+                    <span>
+                        Little Giraffe
+                    </span>
+
+                    <span class="check">
+                        ☐
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- HINT BUTTON -->
+
+            <button
+                class="hint-button"
+                onclick="showHint()"
+            >
+
+                💡 Need a Hint?
+
+            </button>
+
+
+            <!-- BACK BUTTON -->
+
+            <button
+                class="back-button"
+                onclick="goBackToSurprises()"
+            >
+
+                ← Back to Surprises
+
+            </button>
+
+
+        </aside>
+
+
+
+        <!-- ==================================================
+             RIGHT SIDE — BIRTHDAY ROOM
+        ================================================== -->
+
+        <main class="birthday-room">
+
+
+            <!-- WINDOW -->
+
+            <div class="window">
+
+                <div class="window-sky">
+
+                    ☀️
+
+                </div>
+
+                <div class="window-cloud cloud-one">
+
+                    ☁️
+
+                </div>
+
+                <div class="window-cloud cloud-two">
+
+                    ☁️
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WALL DECORATIONS -->
+
+            <div class="wall-star star-one">
+
+                ⭐
+
+            </div>
+
+            <div class="wall-star star-two">
+
+                ✨
+
+            </div>
+
+            <div class="wall-star star-three">
+
+                ⭐
+
+            </div>
+
+
+
+            <!-- BIRTHDAY BANNER -->
+
+            <div class="birthday-banner">
+
+                🎉 HAPPY BIRTHDAY 🎉
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 HIDDEN BALLOON
+            ================================================== -->
+
+            <button
+                id="hidden-balloon"
+                class="hidden-object balloon-object"
+                onclick="findObject('balloon')"
+                aria-label="Find balloon"
+            >
+
+                🎈
+
+            </button>
+
+
+
+            <!-- ==================================================
+                 HIDDEN HEART
+            ================================================== -->
+
+            <button
+                id="hidden-heart"
+                class="hidden-object heart-object"
+                onclick="findObject('heart')"
+                aria-label="Find heart"
+            >
+
+                💜
+
+            </button>
+
+
+
+            <!-- SOFA -->
+
+            <div class="sofa">
+
+                <div class="sofa-back">
+                </div>
+
+                <div class="sofa-seat">
+                </div>
+
+                <div class="sofa-arm left-arm">
+                </div>
+
+                <div class="sofa-arm right-arm">
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 HIDDEN TEDDY
+            ================================================== -->
+
+            <button
+                id="hidden-teddy"
+                class="hidden-object teddy-object"
+                onclick="findObject('teddy')"
+                aria-label="Find teddy bear"
+            >
+
+                🧸
+
+            </button>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table">
+
+                <div class="table-top">
+                </div>
+
+                <div class="table-leg left-leg">
+                </div>
+
+                <div class="table-leg right-leg">
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 HIDDEN CAKE
+            ================================================== -->
+
+            <button
+                id="hidden-cake"
+                class="hidden-object cake-object"
+                onclick="findObject('cake')"
+                aria-label="Find birthday cake"
+            >
+
+                🎂
+
+            </button>
+
+
+
+            <!-- ==================================================
+                 CAMERA
+            ================================================== -->
+
+            <button
+                id="hidden-camera"
+                class="hidden-object camera-object"
+                onclick="findObject('camera')"
+                aria-label="Find camera"
+            >
+
+                📷
+
+            </button>
+
+
+
+            <!-- ==================================================
+                 GIFT BOX
+            ================================================== -->
+
+            <button
+                id="hidden-gift"
+                class="hidden-object gift-object"
+                onclick="findObject('gift')"
+                aria-label="Find gift"
+            >
+
+                🎁
+
+            </button>
+
+
+
+            <!-- ==================================================
+                 GIRAFFE
+            ================================================== -->
+
+            <button
+                id="hidden-giraffe"
+                class="hidden-object giraffe-object"
+                onclick="findObject('giraffe')"
+                aria-label="Find giraffe"
+            >
+
+                🦒
+
+            </button>
+
+
+
+            <!-- FLOWERS -->
+
+            <div class="flowers">
+
+                🌷 🌼 🌸
+
+            </div>
+
+
+
+            <!-- RUG -->
+
+            <div class="rug">
+
+                ✨ ✨ ✨
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     HINT POPUP
+================================================== -->
+
+<div
+    id="hintPopup"
+    class="popup"
+>
+
+    <div class="popup-card">
+
+        <div class="popup-icon">
+
+            💡
+
+        </div>
+
+
+        <h2>
+
+            Here's a Hint!
+
+        </h2>
+
+
+        <p id="hintText">
+
+            Look carefully around the room...
+
+        </p>
+
+
+        <button
+            onclick="closeHint()"
+        >
+
+            Got it! 👍
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     OBJECT FOUND POPUP
+================================================== -->
+
+<div
+    id="foundPopup"
+    class="popup"
+>
+
+    <div class="popup-card">
+
+
+        <div
+            id="foundIcon"
+            class="popup-icon"
+        >
+
+            🎉
+
+        </div>
+
+
+        <h2>
+
+            You Found It! 🎉
+
+        </h2>
+
+
+        <p id="foundText">
+
+            Amazing!
+
+        </p>
+
+
+        <button
+            onclick="closeFoundPopup()"
+        >
+
+            Continue 🔍
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     QUEST COMPLETE POPUP
+================================================== -->
+
+<div
+    id="completePopup"
+    class="popup"
+>
+
+    <div class="popup-card complete-card">
+
+
+        <div class="popup-icon celebration">
+
+            🏆
+
+        </div>
+
+
+        <h2>
+
+            You Found Everything! 🎉
+
+        </h2>
+
+
+        <p>
+
+            You discovered all the hidden
+            birthday treasures!
+
+        </p>
+
+
+        <p>
+
+            But wait...
+            there's still more to discover! 👀
+
+        </p>
+
+
+        <button
+            onclick="continueQuest()"
+        >
+
+            Continue the Quest ✨
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     PUZZLE POPUP
+================================================== -->
+
+<div
+    id="puzzlePopup"
+    class="popup"
+>
+
+    <div class="popup-card puzzle-card">
+
+
+        <div class="popup-icon">
+
+            🧩
+
+        </div>
+
+
+        <h2>
+
+            Birthday Puzzle
+
+        </h2>
+
+
+        <p>
+
+            You found all the hidden treasures! 🎉
+
+        </p>
+
+
+        <p>
+
+            Now solve this little puzzle
+            to unlock the next surprise. 🔐
+
+        </p>
+
+
+        <h3 class="puzzle-question">
+
+            Rearrange the letters to make
+            a birthday word:
+
+        </h3>
+
+
+        <div class="scrambled-word">
+
+            Y &nbsp;
+            A &nbsp;
+            D &nbsp;
+            H &nbsp;
+            T &nbsp;
+            R &nbsp;
+            I &nbsp;
+            B
+
+        </div>
+
+
+        <input
+            type="text"
+            id="puzzleAnswer"
+            placeholder="Type your answer..."
+            autocomplete="off"
+        >
+
+
+        <p
+            id="puzzleMessage"
+            class="puzzle-message"
+        ></p>
+
+
+        <button
+            onclick="checkPuzzle()"
+        >
+
+            🔓 Unlock
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     TREASURE CHEST POPUP
+================================================== -->
+
+<div
+    id="treasurePopup"
+    class="popup"
+>
+
+    <div class="popup-card treasure-card">
+
+
+        <div
+            id="treasureChest"
+            class="treasure-chest"
+        >
+
+            🔐
+
+        </div>
+
+
+        <h2>
+
+            You Found the Secret Treasure! 🎉
+
+        </h2>
+
+
+        <p>
+
+            You solved the puzzle!
+
+            But there's one final treasure
+            waiting for you... 👀
+
+        </p>
+
+
+        <p>
+
+            Are you ready to open it?
+
+        </p>
+
+
+        <button
+            id="openChestButton"
+            onclick="openFinalTreasure()"
+        >
+
+            🎁 Open the Treasure
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     BIRTHDAY CAKE / MAKE A WISH
+================================================== -->
+
+<div
+    id="cakePopup"
+    class="popup"
+>
+
+    <div class="popup-card cake-card">
+
+
+        <div class="cake-sparkles">
+
+            ✨ ⭐ ✨
+
+        </div>
+
+
+        <h2>
+
+            Make a Birthday Wish 🎂
+
+        </h2>
+
+
+        <p id="cakeInstruction">
+
+            Close your eyes, make a wish,
+            and blow out the candles! 💜
+
+        </p>
+
+
+
+        <!-- CAKE -->
+
+        <div class="birthday-cake">
+
+
+            <!-- CANDLES -->
+
+            <div class="candles">
+
+
+                <div class="candle">
+
+                    <div class="flame">
+                        🔥
+                    </div>
+
+                    <div class="candle-stick">
+                    </div>
+
+                </div>
+
+
+                <div class="candle">
+
+                    <div class="flame">
+                        🔥
+                    </div>
+
+                    <div class="candle-stick">
+                    </div>
+
+                </div>
+
+
+                <div class="candle">
+
+                    <div class="flame">
+                        🔥
+                    </div>
+
+                    <div class="candle-stick">
+                    </div>
+
+                </div>
+
+
+                <div class="candle">
+
+                    <div class="flame">
+                        🔥
+                    </div>
+
+                    <div class="candle-stick">
+                    </div>
+
+                </div>
+
+
+                <div class="candle">
+
+                    <div class="flame">
+                        🔥
+                    </div>
+
+                    <div class="candle-stick">
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CAKE -->
+
+            <div class="cake-top">
+
+                🎂
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- MAKE A WISH BUTTON -->
+
+        <button
+            id="wishButton"
+            onclick="makeWish()"
+        >
+
+            ✨ Make a Wish ✨
+
+        </button>
+
+
+
+        <!-- WISH RESULT -->
+
+        <div
+            id="wishResult"
+            class="wish-result"
+        >
+
+
+            <div class="wish-stars">
+
+                ✨ 💜 ✨
+
+            </div>
+
+
+            <h2>
+
+                Your Wish Has Been Made! 🎉
+
+            </h2>
+
+
+            <p>
+
+                I hope every beautiful wish
+                you make comes true. 💜
+
+            </p>
+
+
+            <p>
+
+                Happy Birthday! 🎂✨
+
+            </p>
+
+
+            <button
+                onclick="goToFinalSurprise()"
+            >
+
+                💜 Open Your Final Surprise
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="quest.js"></script>
+
+
+</body>
+
+</html>

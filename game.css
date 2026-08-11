@@ -1,0 +1,603 @@
+/* ========================================
+   GENERAL
+======================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    overflow: hidden;
+
+}
+
+
+/* ========================================
+   GAME SCREEN
+======================================== */
+
+.game-screen {
+
+    width: 100vw;
+
+    height: 100vh;
+
+    background:
+
+    repeating-linear-gradient(
+
+        90deg,
+
+        #fffde7 0px,
+
+        #fffde7 35px,
+
+        #e8e3b5 35px,
+
+        #e8e3b5 70px
+
+    );
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+
+/* ========================================
+   DECORATIONS
+======================================== */
+
+.game-decoration {
+
+    position: absolute;
+
+    font-size: 40px;
+
+    animation:
+
+    floating 3s ease-in-out infinite;
+
+}
+
+
+.decoration-one {
+
+    top: 10%;
+
+    left: 10%;
+
+}
+
+
+.decoration-two {
+
+    top: 20%;
+
+    right: 12%;
+
+}
+
+
+.decoration-three {
+
+    bottom: 15%;
+
+    left: 15%;
+
+}
+
+
+@keyframes floating {
+
+    0%, 100% {
+
+        transform:
+
+        translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+
+        translateY(-20px);
+
+    }
+
+}
+
+
+/* ========================================
+   GAME INTRO
+======================================== */
+
+.game-intro {
+
+    background:
+
+    rgba(255,255,255,0.8);
+
+    padding: 45px;
+
+    border-radius: 30px;
+
+    max-width: 550px;
+
+    box-shadow:
+
+    0 15px 35px
+
+    rgba(80,60,100,0.2);
+
+}
+
+
+.game-icon {
+
+    font-size: 70px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.game-intro h1 {
+
+    color: #765d9e;
+
+    font-size: 38px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.game-intro > p {
+
+    color: #555;
+
+    font-size: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.game-rules {
+
+    background:
+
+    #fffde7;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.game-rules p {
+
+    color: #765d9e;
+
+    margin: 8px;
+
+    font-weight: bold;
+
+}
+
+
+/* ========================================
+   BUTTON
+======================================== */
+
+button {
+
+    border: none;
+
+    background: #8b7ac8;
+
+    color: white;
+
+    padding: 15px 35px;
+
+    border-radius: 50px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    margin: 5px;
+
+}
+
+
+button:hover {
+
+    transform:
+
+    scale(1.05);
+
+    background: #6f60ae;
+
+}
+
+
+/* ========================================
+   GAME AREA
+======================================== */
+
+.game-area {
+
+    display: none;
+
+    width: 100%;
+
+    height: 100%;
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+}
+
+
+/* ========================================
+   GAME INFO
+======================================== */
+
+.game-info {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 50%;
+
+    transform:
+
+    translateX(-50%);
+
+    display: flex;
+
+    gap: 20px;
+
+    z-index: 100;
+
+}
+
+
+.game-info div {
+
+    background:
+
+    rgba(255,255,255,0.9);
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    color: #765d9e;
+
+    font-weight: bold;
+
+    box-shadow:
+
+    0 5px 15px
+
+    rgba(80,60,100,0.15);
+
+}
+
+
+.game-info span {
+
+    color: #d27b9c;
+
+    font-size: 20px;
+
+}
+
+
+.game-instruction {
+
+    position: absolute;
+
+    top: 80px;
+
+    left: 50%;
+
+    transform:
+
+    translateX(-50%);
+
+    color: #765d9e;
+
+    font-weight: bold;
+
+}
+
+
+/* ========================================
+   FALLING ITEMS
+======================================== */
+
+.falling-item {
+
+    position: absolute;
+
+    top: -60px;
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    animation:
+
+    fall linear forwards;
+
+    z-index: 50;
+
+}
+
+
+@keyframes fall {
+
+    from {
+
+        transform:
+
+        translateY(0)
+
+        rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+
+        translateY(110vh)
+
+        rotate(360deg);
+
+    }
+
+}
+
+
+/* ========================================
+   GAME OVER
+======================================== */
+
+.game-over {
+
+    display: none;
+
+    background:
+
+    rgba(255,255,255,0.9);
+
+    padding: 40px;
+
+    border-radius: 30px;
+
+    max-width: 550px;
+
+    width: 90%;
+
+    box-shadow:
+
+    0 15px 40px
+
+    rgba(80,60,100,0.25);
+
+    animation:
+
+    appear 0.8s ease;
+
+}
+
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+
+        scale(0.7);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+
+        scale(1);
+
+    }
+
+}
+
+
+.winner-icon {
+
+    font-size: 70px;
+
+}
+
+
+.game-over h1 {
+
+    color: #765d9e;
+
+    font-size: 40px;
+
+    margin: 10px;
+
+}
+
+
+.final-score-text {
+
+    color: #666;
+
+    font-size: 18px;
+
+}
+
+
+.final-score {
+
+    color: #d27b9c;
+
+    font-size: 70px;
+
+    font-weight: bold;
+
+    margin: 10px;
+
+}
+
+
+.score-message {
+
+    color: #765d9e;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin: 20px;
+
+}
+
+
+.back-button {
+
+    background: #aaa;
+
+}
+
+
+.back-button:hover {
+
+    background: #888;
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+
+    .game-intro {
+
+        width: 90%;
+
+        padding: 30px 20px;
+
+    }
+
+
+    .game-intro h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    .game-info {
+
+        gap: 8px;
+
+    }
+
+
+    .game-info div {
+
+        padding: 10px 15px;
+
+        font-size: 14px;
+
+    }
+
+
+    .game-instruction {
+
+        width: 100%;
+
+        font-size: 14px;
+
+    }
+
+
+    .game-over h1 {
+
+        font-size: 30px;
+
+    }
+
+}
+
+@keyframes gameConfettiFall {
+
+    0% {
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+        translateY(110vh)
+        rotate(720deg);
+
+        opacity: 0;
+
+    }
+
+}

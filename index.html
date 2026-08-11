@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     SCREEN 1 — WELCOME
+================================================== -->
+
+<section id="welcomeScreen" class="screen welcome-screen">
+
+    <!-- Floating Stars -->
+
+    <div class="stars stars-one">✦</div>
+
+    <div class="stars stars-two">★</div>
+
+    <div class="stars stars-three">✦</div>
+
+    <div class="stars stars-four">★</div>
+
+
+    <!-- Welcome Card -->
+
+    <div class="welcome-card">
+                                                    
+        <div class="giraffe">
+            🦒
+        </div>
+
+
+        <h1>
+            Hey! I made<br>
+            something for you!
+        </h1>
+
+
+        <p>
+            Do you wanna see it? 💌
+        </p>
+
+
+        <button onclick="showBirthday()">
+            YES! 💜
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     SCREEN 2 — BIRTHDAY
+================================================== -->
+
+<section id="birthdayScreen" class="screen birthday-screen">
+
+
+    <div class="decorations">
+        ✦ &nbsp; ⭐ &nbsp; ✦ &nbsp; ⭐ &nbsp; ✦
+    </div>
+
+
+    <h1 class="happy">
+        HAPPY
+    </h1>
+
+
+    <!-- Birthday Photo -->
+
+    <div class="photo-container">
+
+        <div class="camera">
+            📷
+        </div>
+
+
+        <img
+            src="birthday-photo.jpeg"
+            alt="Birthday Photo"
+            class="birthday-photo"
+        >
+
+    </div>
+
+
+    <h1 class="birthday">
+        BIRTHDAY
+    </h1>
+
+
+    <h2>
+        🎂 Happiest Birthday, ANSHIKAA! 🎂
+    </h2>
+
+
+    <p class="message">
+        Wishing you lots of happiness,
+        laughter and beautiful memories! 💜
+    </p>
+
+
+    <div class="giraffe-bottom">
+        🦒
+    </div>
+
+
+    <button onclick="showGifts()">
+        Continue to Your Surprises 🎁
+    </button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     SCREEN 3 — GIFTS
+================================================== -->
+
+<section id="giftScreen" class="screen gift-screen">
+
+
+    <div class="gift-stars">
+        ✦ &nbsp; ★ &nbsp; ✦ &nbsp; ★ &nbsp; ✦
+    </div>
+
+
+    <h1 class="gift-title">
+        I have a few surprises for you... 🎁
+    </h1>
+
+
+    <p class="gift-subtitle">
+        Choose one and see what is waiting inside!
+    </p>
+
+
+
+    <!-- GIFTS -->
+
+    <div class="gifts-container">
+
+
+        <!-- GIFT 1 -->
+
+        <div
+            class="gift-card"
+            onclick="openGift('message')"
+        >
+
+            <div class="gift-box">
+                💌
+            </div>
+
+
+            <h2>
+                A Secret Message
+            </h2>
+
+
+            <p>
+                Something I want to tell you 💜
+            </p>
+
+        </div>
+
+
+
+        <!-- GIFT 2 -->
+
+        <div
+            class="gift-card"
+            onclick="openGift('memories')"
+        >
+
+            <div class="gift-box">
+                📸
+            </div>
+
+
+            <h2>
+                Our Memories
+            </h2>
+
+
+            <p>
+                Let's look back together ✨
+            </p>
+
+        </div>
+
+
+
+        <!-- GIFT 3 -->
+
+        <div
+            class="gift-card"
+            onclick="openGift('surprise')"
+        >
+
+            <div class="gift-box">
+                🎁
+            </div>
+
+
+            <h2>
+                One Last Surprise
+            </h2>
+
+
+            <p>
+                Are you ready? ✨
+            </p>
+
+        </div>
+
+<!-- GIFT 4 — MINI GAME -->
+
+<div
+    class="gift-card"
+    onclick="openGame()"
+>
+
+    <div class="gift-box">
+        🎮
+    </div>
+
+    <h2>
+        Mini Birthday Game
+    </h2>
+
+    <p>
+        Catch the hearts! 💜
+    </p>
+
+</div>
+
+    </div>
+
+
+    <button onclick="goToBirthday()">
+        ← Back to Birthday
+    </button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     SCREEN 4 — SECRET MESSAGE
+================================================== -->
+
+<section id="messageScreen" class="screen message-screen">
+
+
+    <h1 class="message-title">
+        A Little Secret For You 💌
+    </h1>
+
+
+    <p class="message-subtitle">
+        You found the secret gift!
+    </p>
+
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope-container">
+
+        <div class="envelope">
+
+
+            <div class="envelope-flap">
+            </div>
+
+
+            <div class="envelope-body">
+                💌
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- OPEN LETTER BUTTON -->
+
+    <button
+        id="openLetterButton"
+        onclick="openLetter()"
+    >
+        Open My Letter 💌
+    </button>
+
+
+
+    <!-- SECRET LETTER -->
+
+    <div
+        id="secretLetter"
+        class="secret-letter"
+    >
+
+        <h2>
+            To Someone Very Special 💜
+        </h2>
+
+
+        <p id="typingMessage">
+        </p>
+
+
+        <p class="letter-signature">
+
+            With lots of love and best wishes 💜
+
+            <br>
+
+            TANISHA
+
+        </p>
+
+    </div>
+
+
+
+    <button onclick="goToGifts()">
+        ← Back to Gifts
+    </button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     SCREEN 5 — MEMORIES
+================================================== -->
+
+<section id="memoriesScreen" class="screen memories-screen">
+
+
+    <div class="memories-stars">
+        ✦ &nbsp; 📸 &nbsp; ✦ &nbsp; 💜 &nbsp; ✦
+    </div>
+
+
+    <h1 class="memories-title">
+        Our Little Memories 📸
+    </h1>
+
+
+    <p class="memories-subtitle">
+        A few moments that deserve to be remembered forever 💜
+    </p>
+
+
+
+    <!-- MEMORY GALLERY -->
+
+    <div class="memory-gallery">
+
+
+        <!-- MEMORY 1 -->
+
+        <div
+            class="memory-card card-one"
+            onclick="openMemory(this)"
+        >
+
+            <img
+                src="memory1.jpeg"
+                alt="Our Memory 1"
+            >
+
+
+            <div class="memory-caption">
+
+                <h3>
+                    The Beginning 💜
+                </h3>
+
+                <p>
+                    Every beautiful story has a beginning...
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MEMORY 2 -->
+
+        <div
+            class="memory-card card-two"
+            onclick="openMemory(this)"
+        >
+
+            <img
+                src="memory2.jpeg"
+                alt="Our Memory 2"
+            >
+
+
+            <div class="memory-caption">
+
+                <h3>
+                    Best Moments ✨
+                </h3>
+
+                <p>
+                    Some moments are just unforgettable.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MEMORY 3 -->
+
+        <div
+            class="memory-card card-three"
+            onclick="openMemory(this)"
+        >
+
+            <img
+                src="memory3.jpeg"
+                alt="Our Memory 3"
+            >
+
+
+            <div class="memory-caption">
+
+                <h3>
+                    Crazy Times 😂
+                </h3>
+
+                <p>
+                    The memories that make us laugh.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MEMORY 4 -->
+
+        <div
+            class="memory-card card-four"
+            onclick="openMemory(this)"
+        >
+
+            <img
+                src="memory4.jpeg"
+                alt="Our Memory 4"
+            >
+
+
+            <div class="memory-caption">
+
+                <h3>
+                    Forever Memories 💌
+                </h3>
+
+                <p>
+                    And hopefully many more to come...
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- SPECIAL MESSAGE -->
+
+    <div class="memories-message">
+
+        <p>
+            "No matter how many birthdays come and go,
+            I hope we always have memories like these to look back on." 💜
+        </p>
+
+    </div>
+
+
+
+    <button onclick="goToGiftsFromMemories()">
+        ← Back to Gifts
+    </button>
+
+
+</section>
+
+<!-- ==================================================
+     SCREEN 6 — FINAL SURPRISE
+================================================== -->
+
+<section
+    id="surpriseScreen"
+    class="screen surprise-screen"
+>
+
+
+    <!-- CONFETTI -->
+
+    <div class="confetti confetti-one">
+        🎉
+    </div>
+
+    <div class="confetti confetti-two">
+        ✨
+    </div>
+
+    <div class="confetti confetti-three">
+        🎊
+    </div>
+
+    <div class="confetti confetti-four">
+        💜
+    </div>
+
+
+    <!-- FINAL TITLE -->
+
+    <h1 class="surprise-title">
+        One Last Surprise! 🎁
+    </h1>
+
+
+    <p class="surprise-subtitle">
+        You made it all the way here...
+    </p>
+
+
+    <!-- GIFT BOX -->
+
+    <div
+        id="finalGift"
+        class="final-gift"
+        onclick="openFinalGift()"
+    >
+
+        <div class="gift-lid">
+
+            🎀
+
+        </div>
+
+
+        <div class="gift-body">
+
+            🎁
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTON -->
+
+    <button
+        id="finalGiftButton"
+        onclick="openFinalGift()"
+    >
+        Open Your Final Gift 🎁
+    </button>
+
+
+
+    <!-- FINAL MESSAGE -->
+
+    <div
+        id="finalMessage"
+        class="final-message"
+    >
+
+        <div class="final-heart">
+            💜
+        </div>
+
+
+        <h2>
+            Happiest Birthday! 🎂
+        </h2>
+
+
+        <p>
+            I hope this little surprise made you smile.
+        </p>
+
+
+        <p>
+            You deserve all the happiness,
+            love and beautiful moments in the world.
+        </p>
+
+
+        <p>
+            May this year bring you everything
+            your heart wishes for. ✨
+        </p>
+
+
+        <h3>
+            Stay amazing. Stay happy. Always. 💜
+        </h3>
+
+
+        <div class="final-cake">
+            🎂 ✨ 🎉
+        </div>
+
+
+        <button onclick="goToGiftsFromSurprise()">
+            ← Back to Gifts
+        </button>
+
+    </div>
+
+
+</section>
+
+<!-- ==================================================
+     MEMORY POPUP
+================================================== -->
+
+<div
+    id="memoryPopup"
+    class="memory-popup"
+    onclick="closeMemory()"
+>
+
+
+    <div
+        class="popup-content"
+        onclick="event.stopPropagation()"
+    >
+
+
+        <span
+            class="close-popup"
+            onclick="closeMemory()"
+        >
+            ×
+        </span>
+
+
+        <img
+            id="popupImage"
+            src=""
+            alt="Memory"
+        >
+
+
+        <h2 id="popupTitle">
+        </h2>
+
+
+        <p id="popupText">
+        </p>
+
+
+    </div>
+
+</div>
+
+<button onclick="openQuest()">
+    🔍 Play Birthday Quest
+</button>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Birthday Game 🎮</title>
+
+    <link
+        rel="stylesheet"
+        href="game.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================
+     GAME SCREEN
+======================================== -->
+
+<div class="game-screen">
+
+
+    <!-- DECORATIONS -->
+
+    <div class="game-decoration decoration-one">
+        ✦
+    </div>
+
+    <div class="game-decoration decoration-two">
+        ⭐
+    </div>
+
+    <div class="game-decoration decoration-three">
+        💜
+    </div>
+
+
+    <!-- GAME INTRO -->
+
+    <div
+        id="gameIntro"
+        class="game-intro"
+    >
+
+        <div class="game-icon">
+            🎮
+        </div>
+
+
+        <h1>
+            Catch the Birthday Hearts! 💜
+        </h1>
+
+
+        <p>
+            Let's see how many hearts you can catch!
+        </p>
+
+
+        <div class="game-rules">
+
+            <p>
+                💜 Catch the hearts
+            </p>
+
+            <p>
+                ⭐ Catch the stars
+            </p>
+
+            <p>
+                ⏱️ You have 30 seconds!
+            </p>
+
+        </div>
+
+
+        <button
+            onclick="startGame()"
+        >
+            Start Game 🎮
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================================
+         GAME AREA
+    ======================================== -->
+
+    <div
+        id="gameArea"
+        class="game-area"
+    >
+
+
+        <!-- SCORE -->
+
+        <div class="game-info">
+
+            <div>
+                Score:
+                <span id="score">
+                    0
+                </span>
+            </div>
+
+
+            <div>
+                Time:
+                <span id="timer">
+                    30
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- INSTRUCTIONS -->
+
+        <p class="game-instruction">
+            Click the falling hearts and stars! 💜⭐
+        </p>
+
+
+    </div>
+
+
+
+    <!-- ========================================
+         GAME OVER
+    ======================================== -->
+
+    <div
+        id="gameOver"
+        class="game-over"
+    >
+
+
+        <div class="winner-icon">
+            🏆
+        </div>
+
+
+        <h1>
+            Time's Up! 🎉
+        </h1>
+
+
+        <p class="final-score-text">
+            Your final score is:
+        </p>
+
+
+        <div
+            id="finalScore"
+            class="final-score"
+        >
+            0
+        </div>
+
+
+        <p
+            id="scoreMessage"
+            class="score-message"
+        >
+        </p>
+
+
+        <button
+            onclick="restartGame()"
+        >
+            Play Again 🔄
+        </button>
+
+
+        <button
+            onclick="goBackToBirthday()"
+            class="back-button"
+        >
+            ← Back to Surprises
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="game.js"></script>
+
+
+</body>
+
+</html>
